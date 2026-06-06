@@ -1,0 +1,19 @@
+---
+- name: Deploy Custom Web Pages
+  hosts: all
+  become: yes
+
+  tasks:
+
+    - name: Copy custom html file
+      copy:
+        src: "files/index-{{ cloud }}.html"
+        dest: "/var/www/html/index.html"
+        owner: root
+        group: root
+        mode: '0644'
+
+    - name: Restart nginx
+      service:
+        name: nginx
+        state: restarted
